@@ -8,5 +8,6 @@
 
 | Skill | 用途 | 同步到哪些 AI | 备注 |
 |---|---|---|---|
+| [archive-orchestrator](archive-orchestrator/SKILL.md) | 全平台归档编排：对话逐字全文、过程产物不归档、不重复、云端环境单向只出不进、定时调度与覆盖率自检 | 任意能读本地文件 / 发请求的 AI | 模板自带 |
 | [cloud-write-guard](cloud-write-guard/SKILL.md) | 往云端存东西之前的护栏：先查清账号和去处，用户确认后才存 | 按你的 `skills.targets` | 模板自带 |
 | （示例）weekly-report | 写周报 | Claude、Codex | 自己写的 |

@@ -10,7 +10,7 @@ Most AI frustration is not about model quality. It is about context trapped in a
 
 ## Who it's for
 
-- People who use several AIs at once (Claude Code, Codex, Cursor, web ChatGPT/Claude, Doubao…) and want them to share one memory.
+- People who use several AIs at once (Claude Code, Codex, Cursor, WorkBuddy, web ChatGPT/Claude, Doubao, Tongyi Qianwen Office…) and want them to share one memory.
 - People who switch between machines and want to pick up exactly where they stopped.
 - People running long projects with AI — coding, consulting, sales follow-up, study, research.
 - People who care about data ownership: nothing is locked inside one AI product.
@@ -20,9 +20,9 @@ Not for you if you just want a ready-made chatbot (there is no model and no UI h
 
 ## What you get
 
-- **One brain, many AIs** — Claude Code, Codex, Cursor, and web ChatGPT / Claude all read the same `AGENTS.md` and follow the same start, work, and wrap-up rules.
+- **One brain, many AIs** — Claude Code, Codex, Cursor, WorkBuddy, web ChatGPT / Claude, Doubao, and Tongyi Qianwen Office all read the same `AGENTS.md` and follow the same start, work, and wrap-up rules.
 - **Pick up instantly in a new window** — one global current-state file and one open-loops file; agents read them first and update them last.
-- **Find what was said** — local AI sessions are exported verbatim to Markdown (attached images included); an optional local semantic index finds candidates, and the agent verifies against the source text.
+- **Find what was said** — local AI sessions are exported verbatim to Markdown (attached images included); an optional local semantic index finds candidates, and the agent verifies against the source text. Regular chat windows are often not stored locally and require UI/API capture, so work-mode exports cannot be mistaken for full coverage.
 - **Daily automatic archiving** — install the schedule once: archive refresh at 09:00 / 18:00, change trace every 10 minutes.
 - **Store anywhere, use anywhere** — the recommended stack is a **private** GitHub repository (program and state) + your own Feishu/Lark Drive (main file library) + Google Drive (secondary store and inbox for web AIs) + an optional backup client such as Quark. Every layer is replaceable and uses your own accounts. Another machine runs `git pull`; a web AI connects to the private repo.
 - **Git-style sync, not blind overwrite** — three-way comparison against the last synced version; if both sides changed, both copies are kept and you decide.
@@ -120,7 +120,7 @@ In the public template `.personal/` is entirely ignored by Git. Only after you e
 | `init_workspace.py`, `check_workspace.py` | Create and validate the workspace; `--private-repo` enables private-repository mode |
 | `setup_wizard.py` | First-time setup: asks you one question at a time (terminal, or an AI via `--questions` / `--answer`) — the recommended stack is not mandatory |
 | `skill_sync.py` | Sync `skill/<name>/` as **full copies** (not pointers) into each AI's skills directory; diff first, never overwrite conflicts, back up before replacing |
-| `chat_archive.py` | Export local Claude Code / Codex sessions verbatim; build the index |
+| `chat_archive.py` | Export local Claude Code / Codex / WorkBuddy sessions verbatim; build the index |
 | `refresh.py` | One command: export, semantic index, chat index, stale-memory report |
 | `memory_index.py`, `memory_recall.py` | Optional local semantic index and recall (`fastembed`) |
 | `trace_changes.py` | File change ledger; flags days with changes but no work log |

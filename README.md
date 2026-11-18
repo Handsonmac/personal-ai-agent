@@ -12,7 +12,7 @@
 
 ## 适合谁用
 
-- **同时用好几个 AI 的人**：Claude Code、Codex、Cursor、网页版 ChatGPT / Claude、豆包……希望它们共用同一份记忆，而不是各记各的。
+- **同时用好几个 AI 的人**：Claude Code、Codex、Cursor、WorkBuddy、网页版 ChatGPT / Claude、豆包、通义千问办公……希望它们共用同一份记忆，而不是各记各的。
 - **在多台电脑、手机之间切换干活的人**：公司电脑、家里电脑、云端环境，想打开就能接着做。
 - **用 AI 做长期项目的人**：写代码、做咨询方案、销售跟进、学习备考、研究写作，都有“上次做到哪、为什么这么定”要记住。
 - **在意数据归属的人**：不想把工作记忆交给某一家 AI 产品；数据只放你自己的私有仓、云盘和电脑里，换模型、换产品都不丢。
@@ -30,7 +30,7 @@
 
 ## 用了以后是什么效果
 
-- **一个大脑，多个 AI**：Claude Code、Codex、Cursor、网页版 ChatGPT / Claude 都先读同一份 `AGENTS.md`，按同一套规矩接手、干活、收尾。
+- **一个大脑，多个 AI**：Claude Code、Codex、Cursor、WorkBuddy、网页版 ChatGPT / Claude、豆包、通义千问办公都先读同一份 `AGENTS.md`，按同一套规矩接手、干活、收尾。
 - **新窗口秒接上**：全局只有一份“当前状态”和一份“未闭环事项”，AI 开工先读，结束前更新。
 - **说过的话找得回**：本机所有 AI 的对话逐字导出成 Markdown（连你发的图片一起），本地语义检索帮你找到“上个月定的那件事”，再回原文核对。
 - **每天自动归档**：装一次定时任务，每天 09:00 / 18:00 自动导出对话、更新索引；每 10 分钟记一次文件变更留痕。
@@ -49,7 +49,7 @@
 | 记忆系统 | 五层记忆（原始数据 → 事件 → 状态 → 路由 → 工作上下文）、元数据与过期、未闭环事项、交接 | [记忆系统](docs/memory-system.md) |
 | 检索 | 本地语义召回 + 关键词 / 日期检索，召回后必须回原文核对 | `memory_recall.py`、`search_memory.py` |
 | 知识库 | 三类知识源的可信度与顺序、验证铁律、待验证 / 已验证分层、资料归组 | [知识源与验证](docs/knowledge-sources.md) |
-| 对话归档 | Claude Code / Codex / WorkBuddy 会话逐字导出（带图片），豆包桌面客户端（仅 Windows，需在 `archive.sources` 里加 `doubao`），网页版 AI 逐轮归档，总索引，完整性检查 | `chat_archive.py`、`doubao_export.py`、`archive_check.py`、[网页版归档](docs/web-ai-archive.md) |
+| 对话归档 | Claude Code / Codex / WorkBuddy 会话逐字导出（带图片），豆包桌面客户端（仅 Windows，需在 `archive.sources` 里加 `doubao`），**豆包工作模式**有轨迹、**普通闲聊框往往本机不落盘需界面/接口抓取**，网页版 AI 逐轮归档，总索引，完整性检查 | `chat_archive.py`、`doubao_export.py`、`archive_check.py`、[网页版归档](docs/web-ai-archive.md) |
 | 每日自动化 | 定时归档、变更留痕、自动同步私有仓、资料库同步（Windows 上关机错过的开机补跑） | `install_schedule.py`、[定时自动化](docs/automation.md) |
 | 随时随地 | 私有仓模式；飞书主资料库、Google Drive 副仓、夸克兜底，全部可替换 | [随时随地用](docs/anywhere-access.md) |
 | 同步与安全 | 三方比较、冲突两份都留、只推私有仓、提交前查密钥、存云端前先确认去处 | `sync.py`、`feishu_sync.py`、`cloud_sync.py`、`upload_check.py`、[写入护栏](skill/cloud-write-guard/SKILL.md) |
@@ -113,7 +113,7 @@ git add .personal && git commit -m "初始化我的数字分身"
 git push -u origin main
 ```
 
-之后在别的电脑上 `git clone` 你的私有仓，跑一次 `python tools/init_workspace.py`（只补本机文件），就能接着做。网页版 ChatGPT / Claude 连上这个私有仓，也能读到你的规则和状态。详见 [随时随地用](docs/anywhere-access.md)。
+之后在别的电脑上 `git clone` 你的私有仓，跑一次 `python tools/init_workspace.py`（只补本机文件），就能接着做。网页版 ChatGPT / Claude、WorkBuddy、通义千问办公连上这个私有仓，也能读到你的规则和状态。详见 [随时随地用](docs/anywhere-access.md)。
 
 **3. 装定时任务：每天自动归档**
 
@@ -214,7 +214,7 @@ my-agent/
 | `init_workspace.py` / `check_workspace.py` | 初始化和检查工作区；`--private-repo` 开启私有仓模式 |
 | `setup_wizard.py` | 首次设置向导：逐项问你怎么选（终端交互，或让 AI 用 `--questions` / `--answer` 在对话里问） |
 | `skill_sync.py` | 把 `skill/` 里的 Skill 以完整副本同步到各家 AI 的技能目录，先比差异、冲突不覆盖、覆盖前备份 |
-| `chat_archive.py` | 把 Claude Code、Codex 等本机会话逐字导出成 Markdown，生成总索引 |
+| `chat_archive.py` | 把 Claude Code、Codex、WorkBuddy 等本机会话逐字导出成 Markdown，生成总索引 |
 | `refresh.py` | 一条命令做完归档：导出对话、更新语义索引、总索引、过期记忆检查 |
 | `memory_index.py` / `memory_recall.py` | 本地语义索引和召回（可选，需 `fastembed`） |
 | `trace_changes.py` | 文件变更留痕；标出“有改动却没有工作日志”的日子 |
@@ -235,7 +235,7 @@ my-agent/
 
 ## 路线图
 
-更多 AI 工具的会话导出适配、加密备份示例、Skill 指针一键安装、端到端的“换设备接着做”测试。欢迎提 Issue。
+更多 AI 工具的会话导出适配（含普通闲聊框的界面/接口抓取）、云端环境单向归档的自动化、加密备份示例、Skill 完整副本一键安装、端到端的“换设备接着做”测试。欢迎提 Issue。
 
 ## 参与贡献
 

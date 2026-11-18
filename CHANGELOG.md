@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-11-18
+
+- **Platform-agnostic archive orchestrator** (`skill/archive-orchestrator/`): a new vendor-neutral skill that coordinates archiving across every AI you use — Claude, Codex, Cursor, WorkBuddy, Doubao (regular and work modes), Tongyi Qianwen Office, and web ChatGPT/Claude. It covers the one-way boundary for cloud environments (push only, never pull business data back), retention tiers, three-layer deduplication, diff-before-overwrite, source metadata headers, capacity budgeting, reliable scheduling with restart self-healing, and a coverage self-check. No personal accounts, tokens, or directory identifiers are included.
+- **Full-platform support made explicit**: both READMEs now state clearly that the framework is not limited to Claude/Codex and works with WorkBuddy, Doubao, Tongyi Qianwen Office, and other desktop, web, and mobile AIs. Any AI that reads local files or sends requests can take over.
+- **Plain-chat capture note**: the docs now distinguish work-mode sessions (local trace available) from regular chat windows that are often not stored locally and require UI/API capture, so work-mode exports cannot be mistaken for full coverage.
+- **Skill index updated** (`skill/README.md`): registers the new archive-orchestrator skill alongside the cloud-write guard.
+- **Scope boundary**: work-specific skills (e.g. customer screening) remain private and are intentionally not published; only generic, reusable skills ship in this public template.
+
 ## 0.4.0 — 2026-11-06
 
 - **Private-repository mode** (`init_workspace.py --private-repo`): your `.personal/` text state can be committed to your own private repository so any device or web AI can pick it up; originals (`.personal/files/`) and local-only folders stay out of Git.
