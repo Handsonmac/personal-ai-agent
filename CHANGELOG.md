@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — 2026-12-09
+
+- **分区与归档治理成文**（[`docs/workspace-layout.md`](docs/workspace-layout.md)）：内核目录固定（`config` / `memory` / `handoff` / `logs` / `tools` / `workflows` / `skill` / `程序`），用户材料一区一职（个人工作区 / 个人知识库 / 个人数据库 / 对话归档 / 私密 / 99-迁移备份）；根目录只留 6 个入口文件，靠 `workflow_gate.py` 在提交前拒绝越界路径；中间过程进 `.local/workshop/`，定稿即清。
+- **归档完整性写成硬规则**：一批完成 = 本机有文件 + Git 提交号远端回读 + 云盘文件 ID 与哈希回读，缺一项记未完成；不许用一端代表另一端。
+- **范围口径**：除“个人隐私”目录外全传（含音视频、成片与素材、客户名单）；密钥与凭据默认留本机，用户在首次设置里明确选 `sync_credentials=include` 并二次确认后才随云同步；技术缓存不传。
+- **云端为结构权威、设备平级**：结构与命名认云端，内容方向只看哪边新；每台设备都跑 push 与 pull，“另一台应该有”不算证据。
+- **心跳与补漏**：每轮写一行心跳，缺日视为未做；关机错过的按任务登记表日期差补记并标“补记·原当日未留痕”；定时任务设开机补跑与不重叠。
+- **缺口优先于冲突**：云端删了、本机还在的，默认当作归档缺口补传回去并留记录；只有用户明确列入保留清单的才保持删除；云端不见了也不许删本机。
+- **积压大时先传后比**：先列云端树，在“只看云端修改时间”的守卫下上传积压，再跑完整三方比对；守卫对“云端修改时间在本轮之前动过”的文件照旧不放行，先传不是给覆盖开绿灯。
+
 ## 0.5.0 — 2026-11-18
 
 - **Platform-agnostic archive orchestrator** (`skill/archive-orchestrator/`): a new vendor-neutral skill that coordinates archiving across every AI you use — Claude, Codex, Cursor, WorkBuddy, Doubao (regular and work modes), Tongyi Qianwen Office, and web ChatGPT/Claude. It covers the one-way boundary for cloud environments (push only, never pull business data back), retention tiers, three-layer deduplication, diff-before-overwrite, source metadata headers, capacity budgeting, reliable scheduling with restart self-healing, and a coverage self-check. No personal accounts, tokens, or directory identifiers are included.
