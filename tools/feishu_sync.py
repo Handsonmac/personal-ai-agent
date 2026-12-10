@@ -431,8 +431,33 @@ def load_registry(root, folder):
 
 
 def save_registry(root, registry):
+    guard_shrink(root, registry)
     write_json(Path(root) / MAP, {'version': 1, 'folder_token': registry['folder_token'], 'account': registry['account'],
                                   'files': [registry['files'][rel] for rel in sorted(registry['files'])]})
+
+
+def guard_shrink(root, registry):
+    """登记表是“云端已有哪些文件”的唯一凭据，被写空就等于下次同步全量重传。
+    写盘前先比条数：新表不足旧表一半、且旧表本来就有几百条以上时停写，旧表另存一份再报错。
+    这类失误多来自“读表路径写错、读成空表，收尾又直接落盘”，靠校验拦，不靠记性。"""
+    path = Path(root) / MAP
+    if not path.exists():
+        return
+    try:
+        old = load_json(path, strict=True)
+    except Exception:
+        return
+    old_files = old.get('files') if isinstance(old, dict) else None
+    if not isinstance(old_files, list) or len(old_files) < 100:
+        return
+    if len(registry['files']) >= len(old_files) / 2:
+        return
+    stamp = time.strftime('%Y%m%d-%H%M%S')
+    backup = Path(root) / '.local/feishu' / f'登记表-防止误覆盖-{stamp}.json'
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(path, backup)
+    raise Problem(f'登记表要从 {len(old_files)} 条写成 {len(registry["files"])} 条，相差太大，像是读错了表或误覆盖；'
+                  f'已停止，旧表另存 {backup}。确认真的要重建时，先手工改这个文件或临时禁用本校验。')
 
 
 def load_state(root, folder):
