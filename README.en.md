@@ -1,6 +1,6 @@
 # Personal AI Agent
 
-[简体中文](README.md) · [Setup (zh)](docs/setup.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md)
+[简体中文](README.md) · [Setup (zh)](docs/setup.md) · [Architecture](docs/architecture.md) · [Cloud node](docs/cloud-node.md) · [FAQ](docs/faq.md)
 
 ![Personal AI Agent — local-first, private by design](docs/assets/social-preview.png)
 

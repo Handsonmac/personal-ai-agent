@@ -1,6 +1,6 @@
 # Personal AI Agent｜个人数字分身
 
-[English](README.en.md) · [首次设置](docs/setup.md) · [架构](docs/architecture.md) · [随时随地用](docs/anywhere-access.md) · [定时自动化](docs/automation.md) · [同步与差异](docs/sync-and-diff.md) · [常见问题](docs/faq.md)
+[English](README.en.md) · [首次设置](docs/setup.md) · [架构](docs/architecture.md) · [随时随地用](docs/anywhere-access.md) · [定时自动化](docs/automation.md) · [云节点](docs/cloud-node.md) · [同步与差异](docs/sync-and-diff.md) · [常见问题](docs/faq.md)
 
 ![Personal AI Agent — 本地优先，隐私分离](docs/assets/social-preview.png)
 
